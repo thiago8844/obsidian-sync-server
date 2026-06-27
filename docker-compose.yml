@@ -1,0 +1,18 @@
+services:
+  couchdb:
+    build: .
+    container_name: obsidian-sync
+
+    user: "5984:5984"
+
+    environment:
+      COUCHDB_USER: ${COUCHDB_USER}
+      COUCHDB_PASSWORD: ${COUCHDB_PASSWORD}
+
+    ports:
+      - "5984:5984"
+
+    volumes:
+      - ./couchdb-data:/opt/couchdb/data
+
+    restart: unless-stopped
